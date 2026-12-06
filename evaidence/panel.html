@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>evAIdence</title>
+    <link rel="stylesheet" href="./evaidence.css" />
+  </head>
+  <body class="panel">
+    <header>
+      <p class="overline">evAIdence</p>
+      <h1 id="heading">Work record</h1>
+    </header>
+
+    <section id="idle-view" hidden>
+      <label for="name">What are you working on?</label>
+      <input id="name" type="text" placeholder="Example: HSOC outreach list, week 1" />
+      <button id="start" class="primary">Start recording pages</button>
+      <p class="small">
+        While this is on, the pages you look at are saved in this browser only. Nothing is sent
+        anywhere. You choose what to share when you are done.
+      </p>
+    </section>
+
+    <section id="active-view" hidden>
+      <p class="status"><span class="dot"></span>Recording pages for</p>
+      <p id="active-name" class="active-name"></p>
+      <p id="active-count" class="small"></p>
+      <button id="stop" class="primary">Stop and review</button>
+    </section>
+
+    <section id="past">
+      <h2>Past work</h2>
+      <ul id="past-list"></ul>
+    </section>
+
+    <script type="module" src="./panel.ts"></script>
+  </body>
+</html>

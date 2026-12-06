@@ -9,6 +9,7 @@ import { todayLocalDate } from './utils/date';
 import { checkPomodoro } from './functions/pomodoro';
 import { Messages } from './utils/messages';
 import { injectTabsRepositorySingleton } from './repository/inject-tabs-repository';
+import '../evaidence/recorder'; // evAIdence layer
 
 logger.log('Start background script');
 let pomodoroTimer: number;
@@ -29,7 +30,8 @@ Browser.storage.onChanged.addListener(async (changes, namespace) => {
   }
 });
 
-Browser.runtime.setUninstallURL('https://webtracker.online/goodbye.html');
+// evAIdence: removed. This sent people to the original author's website when they uninstalled.
+// Browser.runtime.setUninstallURL('https://webtracker.online/goodbye.html');
 
 Browser.runtime.onInstalled.addListener(async details => {
   if (details.reason == 'install') {
@@ -47,11 +49,8 @@ Browser.runtime.onInstalled.addListener(async details => {
     const showChangelog = (await Settings.getInstance().getSetting(
       StorageParams.SHOW_CHANGELOG,
     )) as boolean;
-    if (showChangelog)
-      await Browser.tabs.create({
-        url: 'https://webtracker.online/releasenotes.html',
-        active: true,
-      });
+    // evAIdence: removed. This opened the original author's release notes website after updates.
+    void showChangelog;
   }
 });
 

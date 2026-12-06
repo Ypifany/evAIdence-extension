@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>evAIdence report</title>
+    <link rel="stylesheet" href="./evaidence.css" />
+  </head>
+  <body class="report">
+    <main>
+      <header>
+        <p class="overline">evAIdence work record</p>
+        <h1 id="title">Report</h1>
+        <p id="dates" class="small"></p>
+      </header>
+
+      <section class="step">
+        <h2>1. Remove anything that is not part of this work</h2>
+        <p>
+          Check the box next to any page that is personal or belongs to other work, then press
+          Remove. Only what is left goes in the report.
+        </p>
+        <div id="pages"></div>
+        <button id="remove">Remove checked pages</button>
+      </section>
+
+      <section class="step">
+        <h2>2. Add links to your AI chats</h2>
+        <p>
+          Paste the share link for each AI chat you used for this work, one per line. These show
+          how you worked with the AI.
+        </p>
+        <textarea id="ai-links" rows="4" placeholder="https://chatgpt.com/share/..."></textarea>
+      </section>
+
+      <section class="step">
+        <h2>3. Add a note if you want</h2>
+        <p>For example, what you checked, what you could not confirm, or what needs a second look.</p>
+        <textarea id="note" rows="4"></textarea>
+      </section>
+
+      <section class="step">
+        <h2>4. Download and send</h2>
+        <p>
+          Send the report with your deliverable. The data file is for evAIdence and can be kept as a
+          backup.
+        </p>
+        <button id="download-report" class="primary">Download report</button>
+        <button id="download-data">Download data file</button>
+        <p id="saved" class="small" aria-live="polite"></p>
+      </section>
+    </main>
+    <script type="module" src="./report.ts"></script>
+  </body>
+</html>
