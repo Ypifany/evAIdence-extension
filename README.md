@@ -1,51 +1,39 @@
-# Web Activity Time Tracker <a href="https://chrome.google.com/webstore/detail/web-activity-time-tracker/hhfnghjdeddcfegfekjeihfmbjenlomm" rel="nofollow"><img src="https://user-images.githubusercontent.com/768070/51865757-87d45300-2347-11e9-84fd-bafff5b036b2.png" alt="Add to Chrome" style="max-width:100%;"></a>
+# evAIdence Extension
 
-⚠️⚠️⚠️ **Important notice! The Chrome extension has been sold. So I am not responsible for any changes to the functionality of the extension.** ⚠️⚠️⚠️
+**AI can help with the work. It should not cost you your credibility.**
 
-**The new version is available on the Chrome Store https://chromewebstore.google.com/detail/timespy-block-websites-po/ggomgkmpcnmfhgmpfaphkbmnokllflom**
+The evAIdence browser extension helps you explain how you used AI on a specific piece of work. It keeps a record of the pages you visited while working. You choose which pages to include, add links to AI conversations, and describe in your own words what you checked, changed, or decided to leave out.
 
-[![Chrome Web Store](https://img.shields.io/chrome-web-store/d/hhfnghjdeddcfegfekjeihfmbjenlomm.svg?&label=Chrome%20users&ogo=google-chrome&logoColor=white)](https://chrome.google.com/webstore/detail/web-activity-time-tracker/hhfnghjdeddcfegfekjeihfmbjenlomm)
-[![Chrome Web Store](https://img.shields.io/chrome-web-store/rating/hhfnghjdeddcfegfekjeihfmbjenlomm?&logoColor=white;label=Rating)](https://chrome.google.com/webstore/detail/web-activity-time-tracker/hhfnghjdeddcfegfekjeihfmbjenlomm)
-[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/hhfnghjdeddcfegfekjeihfmbjenlomm.svg?&logo=google-chrome&logoColor=white)](https://chrome.google.com/webstore/detail/web-activity-time-tracker/hhfnghjdeddcfegfekjeihfmbjenlomm)
+This repository contains the **version 0.1 prototype** by Cheryl Abram of Ypifany LLC. You can also explore the [evAIdence web app](https://ypifany.github.io/ai-reliance-check/) to create a Work Receipt and compare how you use AI over time.
 
-[![Microsoft Edge Store](https://img.shields.io/badge/dynamic/json?label=Edge%20users&query=%24.activeInstallCount&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Feepmlmdenlkkjieghjmedjahpofieogf&color=gree)](https://microsoftedge.microsoft.com/addons/detail/web-activity-time-tracker/eepmlmdenlkkjieghjmedjahpofieogf)
-[![Microsoft Edge Store](https://img.shields.io/badge/dynamic/json?label=Rating&suffix=/5&color=gree&query=%24.averageRating&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Feepmlmdenlkkjieghjmedjahpofieogf)](https://microsoftedge.microsoft.com/addons/detail/web-activity-time-tracker/eepmlmdenlkkjieghjmedjahpofieogf)
-[![Microsoft Edge Store](https://img.shields.io/badge/dynamic/json?label=Microsoft%20Edge&prefix=v&query=%24.version&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Feepmlmdenlkkjieghjmedjahpofieogf&logo=microsoft-edge)](https://microsoftedge.microsoft.com/addons/detail/web-activity-time-tracker/eepmlmdenlkkjieghjmedjahpofieogf)
+## Create a work record
 
-Web Activity Time Tracker keeps track of how much time you spend on the web and presents the stats in a useful and intuitive way. 
-You can set a daily visit limit for sites and block it after the expiration of the limit. 
+1. Open the extension, name your work, and select **Start recording pages**.
+2. When you finish, select **Stop and review**. Remove any personal or unrelated pages.
+3. Add any AI chat links you want to share. Use the optional note to explain your decisions, including work you did away from the browser.
+4. Select **Download report** to save an HTML file you can read offline and share with your work. Select **Download data file** to keep a JSON backup.
 
-Extension uses only local [chrome.storage API](https://developer.chrome.com/apps/storage) chrome.storage API to store data and it doesn't send data anywhere.
+The report groups recognized AI tools separately from other pages. Time on a page cannot tell someone what you read, whether you agreed with a suggestion, or who made a decision. Your account gives that activity meaning.
 
-![image](https://user-images.githubusercontent.com/23387046/206865140-875bf7ab-a59e-42e3-bb9e-e348e8b85749.png) ![image](https://user-images.githubusercontent.com/23387046/206865174-aa409efe-495d-450e-a8ea-1d97024c9e23.png)
+## What gets recorded
 
-You can see your daily stats.
+During a work session, the evAIdence recorder saves the active page’s title, full address, and visit times in this browser. Full addresses can include private details, such as search terms or local file paths. Review the addresses, chat links, and note before sharing.
 
-![image](https://github.com/Stigmatoz/web-activity-time-tracker/assets/23387046/d67c812c-2ba4-4ef8-a685-ab5fd77c7fbe)
+**Stopping a work record ends that session.** In this prototype, the original site timer runs separately and can still record time spent on websites outside a work session.
 
+## Run the prototype from source
 
-And you can see your overall stats.
+With Node.js and pnpm installed, run these commands from the repository root.
 
-![image](https://github.com/Stigmatoz/web-activity-time-tracker/assets/23387046/6ea4547e-8bc6-4df7-ba0c-b5b330117270)
+```sh
+pnpm install
+pnpm run dev
+```
 
+After the first build finishes, open `chrome://extensions` in Chrome, turn on **Developer mode**, select **Load unpacked**, and choose the `dist` folder. Some extension names and icons still reflect the original project.
 
-If you have suggestions or problems using the extension, please [submit a bug or a feature request](https://github.com/Stigmatoz/web-activity-time-tracker/issues).
+See the [development notes](evaidence/README.md) for implementation details and remaining work before release.
 
-# Chrome Web Store
+## Credits and licensing
 
-Web Activity Time Tracker is available via the official [Chrome Web Store](https://chrome.google.com/webstore/detail/web-activity-time-tracker/hhfnghjdeddcfegfekjeihfmbjenlomm).
-
-# Install as an extension from source
-
-1. Download the latest available version and unarchive to your preferred location (whichever suits you).
-2. Using Google Chrome browser, navigate to chrome://extensions/ and enable "Developer mode" in the upper right corner.
-3. Click on the "Load unpacked extension..." button.
-4. Browse to the src directory of the unarchived folder and confirm.
-
-# Run
-
-```pnpm run dev```
-
-# License
-
-This work is licensed under an MIT License.
+Cheryl Abram of Ypifany LLC built evAIdence Extension on [Web Activity Time Tracker](https://github.com/Stigmatoz/web-activity-time-tracker) by Alex Khrisanfov. The [MIT license](LICENSE) covers the original code. [NOTICE.md](NOTICE.md) explains the separate licensing of Ypifany’s work in the `evaidence/` folder and the relationship between the two projects.
